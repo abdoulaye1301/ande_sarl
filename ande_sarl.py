@@ -905,9 +905,9 @@ def ande_sarl() :
                 (Donnees_Mens["Prenom_Nom_Promoteur"].notna())
             ]
             data_semaine_resu = Donnees_Mens_resu[
-                            (Donnees_Mens["Numero_semaine"] == semaine) &
-                            (Donnees_Mens["Prenom_Nom_Promoteur"] != "Autre") &
-                            (Donnees_Mens["Prenom_Nom_Promoteur"].notna())
+                            (Donnees_Mens_resu["Numero_semaine"] == semaine) &
+                            (Donnees_Mens_resu["Prenom_Nom_Promoteur"] != "Autre") &
+                            (Donnees_Mens_resu["Prenom_Nom_Promoteur"].notna())
                         ]
 
             if data_semaine.empty or data_semaine["Date"].isna().all():
