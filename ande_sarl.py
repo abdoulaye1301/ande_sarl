@@ -1096,7 +1096,7 @@ def ande_sarl() :
             #Depenses = transport["Transport"].sum() + stationnement["Stationnement"].sum() + total
             #st.markdown(f"<h3 style='text-align: center;'>SALAIRES + TRANSPORT + STATIONNEMENT : {Depenses:,.2f}".replace(",", " ")+" XOF</h3>", unsafe_allow_html=True)
             
-            mnt_verser = (CA_donnee_RZ + Donnees_Mens['Montant'].sum()) - donnee_RZ_Livr["Remise"].sum()
+            mnt_verser = (CA_donnee_RZ + Donnees_Mens_resu['Montant'].sum()) - donnee_RZ_Livr["Remise"].sum()
             st.markdown(f"<h2 style='text-align: center;'>MONTANT À VERSER : {mnt_verser:,.2f}".replace(",", " ")+" F</h2>", unsafe_allow_html=True)
         
         elif periode == "Mois":
@@ -1106,6 +1106,12 @@ def ande_sarl() :
                 (Donnees_Mens["Prenom_Nom_Promoteur"] != "Autre") &
                 (Donnees_Mens["Prenom_Nom_Promoteur"].notna())
             ]
+            data_mois_resu = Donnees_Mens_resu[
+                            (Donnees_Mens_resu["Mois"] == mois) &
+                            (Donnees_Mens_resu["Prenom_Nom_Promoteur"] != "Autre") &
+                            (Donnees_Mens_resu["Prenom_Nom_Promoteur"].notna())
+                        ]
+            
 
             if data_mois.empty or data_mois["Date"].isna().all():
                 st.warning(f"Les informations du mois {mois} ne sont pas encore disponible")
@@ -1128,16 +1134,38 @@ def ande_sarl() :
             else:
                 texte_periode = f"DU {jour_min} AU {jour_max} {mois_lettre} {annee}"
             st.markdown(f"""<h4 style='text-align: center;'>FICHE DE PAIE {prom} {texte_periode}</h4>""", unsafe_allow_html=True)
+            
             suivi = data_mois.groupby(
                 ['Prenom_Nom_Promoteur']
             )['Date'].nunique().reset_index()
+            
             suivi.rename(columns={
                 "Prenom_Nom_Promoteur": "Nom",
                 "Date": "Jours travaillés"
+            
             }, inplace=True)
+            
             suivi["Salaire"] = suivi["Jours travaillés"].apply(lambda x: 5000 * x)
+            
             total = suivi["Salaire"].sum()
+
+            #============SALAIRES TOTAL DES DEUX TATAS==========
+            suivi_Moi_resu = data_mois_resu.groupby(
+                ['Prenom_Nom_Promoteur']
+            )['Date'].nunique().reset_index()
+            
+            suivi_Moi_resu.rename(columns={
+                "Prenom_Nom_Promoteur": "Nom",
+                "Date": "Jours travaillés"
+            
+            }, inplace=True)
+            
+            suivi_Moi_resu["Salaire"] = suivi_Moi_resu["Jours travaillés"].apply(lambda x: 5000 * x)
+            
+            total_Mois_resu = suivi_Moi_resu["Salaire"].sum()
+            
             affichage=suivi.copy()
+            
             affichage["Nom"] = affichage["Nom"].str.upper()
             st.dataframe(affichage)
             st.metric("💰 TOTAL À PAYER {prom}", f"{total:,.0f} FCFA".replace(",", " "))
@@ -1244,18 +1272,18 @@ def ande_sarl() :
 
                 colonnne= st.columns(3)
                 colonnne[0].metric("CA RZ", f"{CA_donnee_RZ:,.2f}".replace(",", " ")+" XOF")
-                colonnne[1].metric("CA TATA", f"{Donnees_Mens['Montant'].sum():,.2f}".replace(",", " ")+" XOF")
-                colonnne[2].metric("CA TOTAL (RZ + TATA)", f"{CA_donnee_RZ+Donnees_Mens['Montant'].sum():,.2f}".replace(",", " ")+" XOF")
+                colonnne[1].metric("CA TATA", f"{Donnees_Mens_resu['Montant'].sum():,.2f}".replace(",", " ")+" XOF")
+                colonnne[2].metric("CA TOTAL (RZ + TATA)", f"{CA_donnee_RZ+Donnees_Mens_resu['Montant'].sum():,.2f}".replace(",", " ")+" XOF")
                 colonnne[0].metric("REMISE", f"{donnee_RZ_Livr["Remise"].sum():,.2f}".replace(",", " ")+" XOF")
 
                 colonnne[1].metric("TRANSPORT TATA", f"{transport['Transport'].sum():,.0f}".replace(",", " ")+" XOF")
                 colonnne[2].metric("STATIONNEMENT", f"{stationnement['Stationnement'].sum():,.0f}".replace(",", " ")+" XOF")
                 st.markdown("---")
-                st.markdown(f"<h4 style='text-align: center;'>SALAIRES TATAS : {total:,.2f}".replace(",", " ")+" XOF</h4>", unsafe_allow_html=True)
+                st.markdown(f"<h4 style='text-align: center;'>SALAIRES TATAS : {total_Mois_resu:,.2f}".replace(",", " ")+" XOF</h4>", unsafe_allow_html=True)
                 #Depenses = transport["Transport"].sum() + stationnement["Stationnement"].sum() + total
                 #st.markdown(f"<h3 style='text-align: center;'>SALAIRES + TRANSPORT + STATIONNEMENT : {Depenses:,.2f}".replace(",", " ")+" XOF</h3>", unsafe_allow_html=True)
                 
-                mnt_verser = (CA_donnee_RZ + Donnees_Mens['Montant'].sum()) - donnee_RZ_Livr["Remise"].sum()
+                mnt_verser = (CA_donnee_RZ + Donnees_Mens_resu['Montant'].sum()) - donnee_RZ_Livr["Remise"].sum()
                 st.markdown(f"<h2 style='text-align: center;'>MONTANT VERSER : {mnt_verser:,.2f}".replace(",", " ")+" XOF</h2>", unsafe_allow_html=True)
 
         else:
