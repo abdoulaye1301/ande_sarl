@@ -904,6 +904,11 @@ def ande_sarl() :
                 (Donnees_Mens["Prenom_Nom_Promoteur"] != "Autre") &
                 (Donnees_Mens["Prenom_Nom_Promoteur"].notna())
             ]
+            data_semaine_resu = Donnees_Mens_resu[
+                            (Donnees_Mens["Numero_semaine"] == semaine) &
+                            (Donnees_Mens["Prenom_Nom_Promoteur"] != "Autre") &
+                            (Donnees_Mens["Prenom_Nom_Promoteur"].notna())
+                        ]
 
             if data_semaine.empty or data_semaine["Date"].isna().all():
                 st.warning(f"Les informations de la semaine {semaine} ne sont pas encore disponible")
@@ -940,6 +945,20 @@ def ande_sarl() :
             suivi["Salaire"] = suivi["Jours travaillés"].apply(lambda x: 5000 * x)
 
             total = suivi['Salaire'].sum()
+
+            #=========SOMME DES SALAIRES DES DEUX TATAS============
+            suivi_resu = data_semaine_resu.groupby(
+                ['Prenom_Nom_Promoteur']
+            )['Date'].nunique().reset_index()
+    
+            suivi_resu.rename(columns={
+                'Prenom_Nom_Promoteur': 'Nom',
+                'Date': 'Jours travaillés'
+            }, inplace=True)
+
+            suivi_resu["Salaire"] = suivi_resu["Jours travaillés"].apply(lambda x: 5000 * x)
+
+            total_resu = suivi_resu['Salaire'].sum()
 
             affichage=suivi.copy()
             affichage["Nom"] = affichage["Nom"].str.upper()
@@ -1060,27 +1079,25 @@ def ande_sarl() :
                     file_name=f"FICHE DE PAIE {prom} DU {jour_min:02d} AU {jour_max:02d} {mois_lettre}.pdf",
                     mime="application/pdf"
                 )
+
+            donnee_RZ_Livr= donnee_RZ[(donnee_RZ["Operation"] == "FACTURE") & (donnee_RZ["Semaine"] == semaine) & (donnee_RZ["Equipe"] == "RZ")]
+            CA_donnee_RZ=donnee_RZ_Livr["Montant"].sum()
+
+            colonnne= st.columns(3)
+            colonnne[0].metric("CA RZ", f"{CA_donnee_RZ:,.2f}".replace(",", " ")+" F")
+            colonnne[1].metric("CA TATA", f"{Donnees_Mens_resu['Montant'].sum():,.2f}".replace(",", " ")+" F")
+            colonnne[2].metric("CA TOTAL (RZ + TATA)", f"{CA_donnee_RZ+Donnees_Mens_resu['Montant'].sum():,.2f}".replace(",", " ")+" XOF")
+            colonnne[0].metric("REMISE", f"{donnee_RZ_Livr["Remise"].sum():,.2f}".replace(",", " ")+" F")
+
+            colonnne[1].metric("TRANSPORT TATA", f"{transport['Transport'].sum():,.0f}".replace(",", " ")+" F")
+            colonnne[2].metric("STATIONNEMENT", f"{stationnement['Stationnement'].sum():,.0f}".replace(",", " ")+" F")
+            st.markdown("---")
+            st.markdown(f"<h4 style='text-align: center;'>SALAIRES TATAS : {total_resu:,.2f}".replace(",", " ")+" F</h4>", unsafe_allow_html=True)
+            #Depenses = transport["Transport"].sum() + stationnement["Stationnement"].sum() + total
+            #st.markdown(f"<h3 style='text-align: center;'>SALAIRES + TRANSPORT + STATIONNEMENT : {Depenses:,.2f}".replace(",", " ")+" XOF</h3>", unsafe_allow_html=True)
             
-            if st.session_state.get("utilisateur") == OMAR:
-
-                donnee_RZ_Livr= donnee_RZ[(donnee_RZ["Operation"] == "FACTURE") & (donnee_RZ["Semaine"] == semaine) & (donnee_RZ["Equipe"] == "RZ")]
-                CA_donnee_RZ=donnee_RZ_Livr["Montant"].sum()
-
-                colonnne= st.columns(3)
-                colonnne[0].metric("CA RZ", f"{CA_donnee_RZ:,.2f}".replace(",", " ")+" F")
-                colonnne[1].metric("CA TATA", f"{Donnees_Mens_resu['Montant'].sum():,.2f}".replace(",", " ")+" XOF")
-                colonnne[2].metric("CA TOTAL (RZ + TATA)", f"{CA_donnee_RZ+Donnees_Mens_resu['Montant'].sum():,.2f}".replace(",", " ")+" XOF")
-                colonnne[0].metric("REMISE", f"{donnee_RZ_Livr["Remise"].sum():,.2f}".replace(",", " ")+" XOF")
-
-                colonnne[1].metric("TRANSPORT TATA", f"{transport['Transport'].sum():,.0f}".replace(",", " ")+" XOF")
-                colonnne[2].metric("STATIONNEMENT", f"{stationnement['Stationnement'].sum():,.0f}".replace(",", " ")+" XOF")
-                st.markdown("---")
-                st.markdown(f"<h4 style='text-align: center;'>SALAIRES TATAS : {total:,.2f}".replace(",", " ")+" XOF</h4>", unsafe_allow_html=True)
-                #Depenses = transport["Transport"].sum() + stationnement["Stationnement"].sum() + total
-                #st.markdown(f"<h3 style='text-align: center;'>SALAIRES + TRANSPORT + STATIONNEMENT : {Depenses:,.2f}".replace(",", " ")+" XOF</h3>", unsafe_allow_html=True)
-                
-                mnt_verser = (CA_donnee_RZ + Donnees_Mens['Montant'].sum()) - donnee_RZ_Livr["Remise"].sum()
-                st.markdown(f"<h2 style='text-align: center;'>MONTANT À VERSER : {mnt_verser:,.2f}".replace(",", " ")+" XOF</h2>", unsafe_allow_html=True)
+            mnt_verser = (CA_donnee_RZ + Donnees_Mens['Montant'].sum()) - donnee_RZ_Livr["Remise"].sum()
+            st.markdown(f"<h2 style='text-align: center;'>MONTANT À VERSER : {mnt_verser:,.2f}".replace(",", " ")+" F</h2>", unsafe_allow_html=True)
         
         elif periode == "Mois":
 
