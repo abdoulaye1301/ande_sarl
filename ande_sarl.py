@@ -249,13 +249,13 @@ def ande_sarl() :
 
             colone= st.columns(3)
             #colone[0].metric("💴 CA TATA 1", f"{donnee_ordre[donnee_ordre['tata'] =='TATA 1']['Montant A verser'].sum():,.2f}".replace(",", " ")+" XOF")
-            colone[0].metric("CA TATA 2", f"{donnee_ordre[donnee_ordre['tata'] =='TATA 2']['Montant A verser'].sum():,.2f}".replace(",", " ")+" XOF")
-            colone[1].metric("Transport TATA 2", f"{transport[transport['tata'] == 'TATA 2']['Transport'].sum():,.0f}".replace(",", " ")+" XOF")
-            colone[2].metric("Stationnement TATA 2", f"{stationnement[stationnement['tata'] == 'TATA 2']['Stationnement'].sum():,.0f}".replace(",", " ")+" XOF")
+            colone[0].metric("CA TATA 2", f"{donnee_ordre[donnee_ordre['tata'] =='TATA 2']['Montant A verser'].sum():,.2f}".replace(",", " ")+" F")
+            colone[1].metric("Transport TATA 2", f"{transport[transport['tata'] == 'TATA 2']['Transport'].sum():,.0f}".replace(",", " ")+" F")
+            colone[2].metric("Stationnement TATA 2", f"{stationnement[stationnement['tata'] == 'TATA 2']['Stationnement'].sum():,.0f}".replace(",", " ")+" F")
 
-            colone[0].metric("CA TATA 1", f"{donnee_ordre[donnee_ordre['tata'] =='TATA 1']['Montant A verser'].sum():,.2f}".replace(",", " ")+" XOF")
-            colone[1].metric("Transport TATA 1", f"{transport[transport['tata'] == 'TATA 1']['Transport'].sum():,.0f}".replace(",", " ")+" XOF")
-            colone[2].metric("Stationnement TATA 1", f"{stationnement[stationnement['tata'] == 'TATA 1']['Stationnement'].sum():,.0f}".replace(",", " ")+" XOF")
+            colone[0].metric("CA TATA 1", f"{donnee_ordre[donnee_ordre['tata'] =='TATA 1']['Montant A verser'].sum():,.2f}".replace(",", " ")+" F")
+            colone[1].metric("Transport TATA 1", f"{transport[transport['tata'] == 'TATA 1']['Transport'].sum():,.0f}".replace(",", " ")+" F")
+            colone[2].metric("Stationnement TATA 1", f"{stationnement[stationnement['tata'] == 'TATA 1']['Stationnement'].sum():,.0f}".replace(",", " ")+" F")
           
 
         elif sous_menu == "Stock Départ" and periode == "Semaine" :
@@ -695,17 +695,17 @@ def ande_sarl() :
 
 
             colonnne= st.columns(4)
-            colonnne[0].metric("CA RZ", f"{CA_donnee_RZ:,.2f}".replace(",", " ")+" XOF")
-            colonnne[2].metric("CA RZ + TATA", f"{CA_donnee_RZ+donnee_ordre['Montant A verser'].sum():,.2f}".replace(",", " ")+" XOF")
-            colonnne[1].metric("CA TATA", f"{donnee_ordre['Montant A verser'].sum():,.2f}".replace(",", " ")+" XOF")
+            colonnne[0].metric("CA RZ", f"{CA_donnee_RZ:,.2f}".replace(",", " ")+" F")
+            colonnne[2].metric("CA RZ + TATA", f"{CA_donnee_RZ+donnee_ordre['Montant A verser'].sum():,.2f}".replace(",", " ")+" F")
+            colonnne[1].metric("CA TATA", f"{donnee_ordre['Montant A verser'].sum():,.2f}".replace(",", " ")+" F")
             colonnne[3].metric("Qté vendue (TATAS)", f"{donnee_ordre['Quantités'].sum():,.2f}".replace(",", " "))
             
             ca_restant=descente_T2["Montant"].sum() + descente_T1["Montant"].sum()
             rest=stock_descente_T2.sum() + stock_descente_T1.sum()
 
-            colonnne[2].metric("Transport TATA", f"{transport['Transport'].sum():,.0f}".replace(",", " ")+" XOF")
-            colonnne[3].metric("Stationnement", f"{stationnement['Stationnement'].sum():,.0f}".replace(",", " ")+" XOF")
-            colonnne[0].metric("**Stock Restant (CA)**", f"{ca_restant:,.2f}".replace(",", " ")+" XOF")
+            colonnne[2].metric("Transport TATA", f"{transport['Transport'].sum():,.0f}".replace(",", " ")+" F")
+            colonnne[3].metric("Stationnement", f"{stationnement['Stationnement'].sum():,.0f}".replace(",", " ")+" F")
+            colonnne[0].metric("**Stock Restant (CA)**", f"{ca_restant:,.2f}".replace(",", " ")+" F")
             colonnne[1].metric("**Quantité Restante (STOCK)**", f"{rest:,.2f}".replace(",", " "))
         
         elif sous_menu == "Récapitulatif" and periode == "Jour":
@@ -861,11 +861,11 @@ def ande_sarl() :
         
         colone= st.columns(3)
         if periode== "Semaine":
-            colone[1].metric("💴 CA TATA", f"{donnee_ordre[donnee_ordre['TATA'] ==menu_sambou]['CA SEMAINE'].sum():,.0f}".replace(",", " ")+" XOF")
+            colone[1].metric("💴 CA TATA", f"{donnee_ordre[donnee_ordre['TATA'] ==menu_sambou]['CA SEMAINE'].sum():,.0f}".replace(",", " ")+" F")
         elif periode == "Jour":
-            colone[1].metric("💴 CA TATA", f"{donnee_ordre[donnee_ordre['TATA'] ==menu_sambou]['Montant A verser'].sum():,.0f}".replace(",", " ")+" XOF")
+            colone[1].metric("💴 CA TATA", f"{donnee_ordre[donnee_ordre['TATA'] ==menu_sambou]['Montant A verser'].sum():,.0f}".replace(",", " ")+" F")
         elif periode == "Mois":
-            colone[1].metric("💴 CA TATA", f"{donnee_ordre[donnee_ordre['TATA'] ==menu_sambou]['CA MOIS'].sum():,.0f}".replace(",", " ")+" XOF")
+            colone[1].metric("💴 CA TATA", f"{donnee_ordre[donnee_ordre['TATA'] ==menu_sambou]['CA MOIS'].sum():,.0f}".replace(",", " ")+" F")
 
     #--------------------------FICHE DE PAIE---------------------------------------#
     elif menu == "FICHE":
@@ -878,6 +878,7 @@ def ande_sarl() :
                 elif prom == "TATA 2":
                     st.markdown(f"<h2 style='text-align: center;'>FICHE DE PAIE MANSOUR SANE</h2>", unsafe_allow_html=True)
                 Donnees_Mens = Chargement[(Chargement["Operation"] == "Vente") & (Chargement['Numero_semaine'] == semaine) & (Chargement['tata'] == prom)]
+                Donnees_Mens_resu = Chargement[(Chargement["Operation"] == "Vente") & (Chargement['Numero_semaine'] == semaine)]
         elif periode=="Mois":
             if st.session_state.get("utilisateur") == MANSOUR :
                 st.markdown(f"<h2 style='text-align: center;'>FICHE DE PAIE MANSOUR</h2>", unsafe_allow_html=True)
@@ -894,6 +895,7 @@ def ande_sarl() :
                 elif prom == "TATA 1":
                     st.markdown(f"<h2 style='text-align: center;'>FICHE DE PAIE IBRAHIMA COLY</h2>", unsafe_allow_html=True)
                 Donnees_Mens = Chargement[(Chargement["Operation"] == "Vente") & (Chargement['Mois'] == mois) & (Chargement['tata'] == prom)]
+                Donnees_Mens_resu = Chargement[(Chargement["Operation"] == "Vente") & (Chargement['Mois'] == mois)]
 
         if periode == "Semaine" and st.session_state.get("utilisateur") == OMAR :
             
@@ -942,7 +944,7 @@ def ande_sarl() :
             affichage=suivi.copy()
             affichage["Nom"] = affichage["Nom"].str.upper()
             st.dataframe(affichage)
-            st.metric("💰 TOTAL À PAYER {prom}", f"{total:,.0f} XOF".replace(",", " "))
+            st.metric("💰 TOTAL À PAYER {prom}", f"{total:,.0f} F".replace(",", " "))
 
             def generate_pdf_paie(df, prom, jour_min, jour_max, mois_lettre, annee, mois_lettre_max, mois_num, mois_max):
                 buffer = BytesIO()
@@ -1065,9 +1067,9 @@ def ande_sarl() :
                 CA_donnee_RZ=donnee_RZ_Livr["Montant"].sum()
 
                 colonnne= st.columns(3)
-                colonnne[0].metric("CA RZ", f"{CA_donnee_RZ:,.2f}".replace(",", " ")+" XOF")
-                colonnne[1].metric("CA TATA", f"{Donnees_Mens['Montant'].sum():,.2f}".replace(",", " ")+" XOF")
-                colonnne[2].metric("CA TOTAL (RZ + TATA)", f"{CA_donnee_RZ+Donnees_Mens['Montant'].sum():,.2f}".replace(",", " ")+" XOF")
+                colonnne[0].metric("CA RZ", f"{CA_donnee_RZ:,.2f}".replace(",", " ")+" F")
+                colonnne[1].metric("CA TATA", f"{Donnees_Mens_resu['Montant'].sum():,.2f}".replace(",", " ")+" XOF")
+                colonnne[2].metric("CA TOTAL (RZ + TATA)", f"{CA_donnee_RZ+Donnees_Mens_resu['Montant'].sum():,.2f}".replace(",", " ")+" XOF")
                 colonnne[0].metric("REMISE", f"{donnee_RZ_Livr["Remise"].sum():,.2f}".replace(",", " ")+" XOF")
 
                 colonnne[1].metric("TRANSPORT TATA", f"{transport['Transport'].sum():,.0f}".replace(",", " ")+" XOF")
