@@ -1145,7 +1145,8 @@ def ande_sarl() :
             
             }, inplace=True)
             
-            suivi["Salaire"] = suivi.apply(lambda x: 0 if x["Prenom_Nom_Promoteur"].strip().upper() == "NGOUYE NDIAYE" else 5000 * x["Jours travaillés"])
+            suivi["Salaire"] = suivi.apply(lambda x: 0 if x["Prenom_Nom_Promoteur"].strip().upper() == "NGOUYE NDIAYE" else 5000 * x["Jours travaillés"],
+                    axis=1)
             
             total = suivi["Salaire"].sum()
 
